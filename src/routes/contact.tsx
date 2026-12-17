@@ -1,0 +1,11 @@
+import {createFileRoute} from '@tanstack/react-router';
+import {ArrowUpRight,Phone,MapPin,Leaf,Send} from 'lucide-react';
+import {pick,useLanguage,words} from '@/lib/i18n';
+import {products} from '@/lib/products';
+import {company} from '@/lib/company';
+import {ContactForm} from '@/components/contact-form';
+import {ProductOrder} from '@/components/product-order';
+import {CompanyMap} from '@/components/map';
+import {normalizeLang,staticPageHead} from '@/lib/seo';
+export const Route=createFileRoute('/contact')({validateSearch:(s:Record<string,unknown>):{product?:string}=>({...typeof s['product']==='string'?{product:s['product']}:{}}),head:({match})=>staticPageHead('/contact',normalizeLang(match.search.lang)),component:Contact});
+function Contact(){const {lang}=useLanguage();const t=words[lang];const {product}=Route.useSearch();return <main className="container"><section className="page-intro"><span className="eyebrow"><Leaf size={15}/>{t.contact}</span><h1>{pick(lang,'Keling, birga','Давайте расти','Let’s grow')}<br/><em>{pick(lang,'o‘stiramiz.','вместе.','together.')}</em></h1><p>{pick(lang,'Savolingiz bormi? O‘simligingiz uchun mos mahsulotni birga tanlaymiz.','Есть вопросы? Вместе выберем подходящий продукт для вашего растения.','Have a question? Let’s find the right product for your plant.')}</p></section><div className="contact-grid"><div className="contact-details"><div className="contact-phones"><Phone size={23}/><span>{pick(lang,'BIZGA QO‘NG‘IROQ QILING','ПОЗВОНИТЕ НАМ','GIVE US A CALL')}</span>{company.phones.map(p=><a key={p.href} href={p.href}>{p.display}</a>)}</div><div className="contact-telegram"><Send size={23}/><span>TELEGRAM</span>{company.telegram.map(t=><a key={t.url} href={t.url} target="_blank" rel="noreferrer">{t.handle}<ArrowUpRight size={15}/></a>)}</div><div><MapPin size={23}/><span>{pick(lang,'MANZIL','АДРЕС','LOCATION')}</span><p>{company.address[lang]}</p><p className="fine-print">{company.addressNote[lang]}</p></div><div className="contact-market"><span>UZUM MARKET</span><a href="https://uzum.uz/uz/shop/unumdor" target="_blank" rel="noreferrer">UNUMDOR<ArrowUpRight size={19}/></a></div></div>{product==='product-0'&&products[0]?<ProductOrder product={products[0]}/>:<ContactForm product={product}/>}</div><CompanyMap/></main>}
