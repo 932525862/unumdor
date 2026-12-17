@@ -19,4 +19,4 @@ describe('Language indexing rules', () => {
       '/products/product-0', '/products/product-0?lang=ru', '/products/product-0?lang=en', '/products/product-0',
     ]);
   });
-});
+});  
