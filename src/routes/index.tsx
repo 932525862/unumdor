@@ -10,11 +10,37 @@ import storyVideo from "@/assets/unumdor-story.mp4";
 import { companyPhotos } from "@/lib/company-photos";
 import { normalizeLang, staticPageHead } from "@/lib/seo";
 
+const siteOrigin = "https://unumdor.vercel.app";
+
 export const Route = createFileRoute("/")({
   validateSearch: (s: Record<string, unknown>): { category?: string } => ({
     ...(typeof s["category"] === "string" ? { category: s["category"] } : {}),
   }),
-  head: ({ match }) => staticPageHead("/", normalizeLang(match.search.lang)),
+  head: ({ match }) => {
+    const lang = normalizeLang(match.search.lang);
+    const pageHead = staticPageHead("/", lang);
+    const imageUrl = new URL(homeImage, siteOrigin).href;
+    const imageAlt = pick(
+      lang,
+      "UNUMDOR mahsulotlari yashil bog‘ fonida",
+      "Продукция UNUMDOR на фоне зелёного сада",
+      "UNUMDOR products in a green garden",
+    );
+
+    return {
+      ...pageHead,
+      meta: [
+        ...pageHead.meta,
+        { property: "og:image", content: imageUrl },
+        { property: "og:image:type", content: "image/png" },
+        { property: "og:image:width", content: "1784" },
+        { property: "og:image:height", content: "882" },
+        { property: "og:image:alt", content: imageAlt },
+        { name: "twitter:image", content: imageUrl },
+        { name: "twitter:image:alt", content: imageAlt },
+      ],
+    };
+  },
   component: Home,
 });
 
