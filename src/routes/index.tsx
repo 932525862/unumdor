@@ -5,12 +5,12 @@ import { useLanguage, words, pick } from "@/lib/i18n";
 import { filterProducts } from "@/lib/products";
 import { ProductCard, Benefits } from "@/components/site";
 import { ContactPageContent } from "@/components/contact-page-content";
-import homeImage from "@/assets/homeimg.png";
 import storyVideo from "@/assets/unumdor-story.mp4";
 import { companyPhotos } from "@/lib/company-photos";
 import { normalizeLang, staticPageHead } from "@/lib/seo";
 
 const siteOrigin = "https://unumdor.vercel.app";
+const homeImage = "/assets/homepage-hero.png";
 
 export const Route = createFileRoute("/")({
   validateSearch: (s: Record<string, unknown>): { category?: string } => ({
@@ -33,8 +33,8 @@ export const Route = createFileRoute("/")({
         ...pageHead.meta,
         { property: "og:image", content: imageUrl },
         { property: "og:image:type", content: "image/png" },
-        { property: "og:image:width", content: "1784" },
-        { property: "og:image:height", content: "882" },
+        { property: "og:image:width", content: "1280" },
+        { property: "og:image:height", content: "631" },
         { property: "og:image:alt", content: imageAlt },
         { name: "twitter:image", content: imageUrl },
         { name: "twitter:image:alt", content: imageAlt },
